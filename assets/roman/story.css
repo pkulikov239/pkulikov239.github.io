@@ -83,6 +83,13 @@
 
 /* Translate whole frames, including the captions and the annotated images. */
 @media screen and (prefers-reduced-motion: no-preference) {
+  .rp-story.is-scrolling::before {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 100svh;
+    visibility: hidden;
+  }
   .rp-story.is-scrolling::after { content: ""; display: block; height: clamp(1400px, 335svh, 3800px); }
   .rp-story.is-scrolling .rp-stage {
     position: sticky;
@@ -92,15 +99,15 @@
   }
   .rp-story.is-scrolling .rp-stage > *, .rp-story.is-scrolling .rp-field > * {
     grid-area: 1 / 1;
-    --rp-distance: min(30svh, 300px);
-    transform: translateY(calc(var(--rp-shift, 0) * var(--rp-distance)));
     opacity: 0;
-    pointer-events: none;
+    will-change: transform, opacity;
   }
-  .rp-story.is-scrolling .rp-field > * { --rp-distance: min(20svh, 170px); }
   .rp-story.is-scrolling .rp-stage > .rp-certificate { opacity: 1; }
-  .rp-story.is-scrolling .rp-stage > .rp-visible,
-  .rp-story.is-scrolling .rp-detail.rp-visible .rp-field > .rp-visible { pointer-events: auto; }
+  .rp-story.is-scrolling .rp-copy { pointer-events: auto; }
+}
+@media (max-width: 760px), (max-height: 550px) {
+  .rp-ink { filter: none; }
+  .rp-ink path, .rp-ink circle { stroke-width: 3; }
 }
 @media (max-width: 760px) and (orientation: portrait) {
   .rp-detail { grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 510px; }
@@ -120,6 +127,13 @@
   .rp-close { max-width: 35svh; }
   .rp-copy dl { margin-top: 6px; }
   .rp-stage { padding-block: 9px; }
+}
+@media (max-width: 760px) and (orientation: portrait) and (max-height: 610px) {
+  .rp-detail { gap: 7px; }
+  .rp-copy h2 { margin: .15em 0 .25em; font-size: 1.65rem; }
+  .rp-copy p:not(.topic) { margin-top: .45em; line-height: 1.25; }
+  .rp-close { max-width: 31svh; }
+  .rp-stage figcaption { margin-top: 4px; font-size: .74rem; }
 }
 @media (max-height: 550px) and (orientation: landscape) {
   .rp-copy h2 { font-size: 1.42rem; }
