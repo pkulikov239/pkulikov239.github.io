@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A visual overview of the inverse problem of recovering Riemannian distances."><title>An inverse problem setting · Peter Kulikov</title>
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/math-font.css"><link rel="icon" href="../assets/tab-pi-blue.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="../assets/tab-pi-blue-32.png"></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="bar">
+<a class="brand" href="../index.html"><img src="../assets/icon.png?v=pi" width="28" height="28" alt="">Peter Kulikov</a>
+<nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../teaching.html">Teaching</a></nav><a class="notebook" href="../index.html">Home <span aria-hidden="true">←</span></a></div></header>
+<main id="main" class="sheet"><article><div class="page-head"><a class="back" href="index.html">← All notes</a><p class="topic">Wave equations · Example note</p><h1>An inverse problem setting</h1><p class="lead">A visual overview of the inverse problem of recovering Riemannian distances.</p></div><div class="article-band" style="background-image:url(../assets/wave.png)"></div><figure class="manifold-note">
+  <figcaption>
+    A white disk represents the manifold <math aria-label="M in R cubed"><mi>M</mi><mo>⊂</mo><msup><mi>ℝ</mi><mn>3</mn></msup></math>.
+    A blue shell <math aria-label="S"><mi>𝕊</mi></math> surrounds it. As the plane tilts, the manifold becomes the base of the cylinder <math aria-label="M plus"><msub><mi>M</mi><mo>+</mo></msub></math>.
+    The orange emitting curve and the teal observing curve start at distinct points on the shell and wind around the cylinder as time increases.
+  </figcaption>
+  <div class="mn-frame">
+    <svg viewBox="0 0 1000 580" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <style>
+        .manifold-note {
+          --frame: min(100svh, (var(--rail) - 2px) * .58);
+          --inset: max(0px, (100svh - var(--frame)) / 2);
+          color: #18395f;
+        }
+        .manifold-note figcaption {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        .mn-frame { height: var(--frame); }
+        .mn-frame svg { display: block; width: 100%; height: 100%; }
+        .mn-frame text { fill: currentColor; font-family: "Latin Modern Math", serif; font-size: 40px; }
+        .mn-frame .mn-line {
+          fill: none; stroke: currentColor; stroke-width: 2;
+          stroke-linejoin: round; stroke-linecap: round;
+        }
+        .mn-frame .mn-emit { color: #ca451c; }
+        .mn-frame .mn-observe { color: #00786f; }
+        .mn-frame .mn-traces {
+          fill: none; stroke-width: 4.7;
+          stroke-linecap: round; stroke-linejoin: round;
+        }
+        .mn-frame .mn-traces .mn-emit, .mn-frame .mn-traces .mn-observe { stroke: currentColor; }
+        .mn-frame .mn-rear { stroke-width: 3.5; stroke-dasharray: 7 8; opacity: .67; }
+        .mn-frame .mn-point circle { fill: currentColor; stroke: white; stroke-width: 2.2; }
+        @media (max-width: 700px) and (orientation: portrait) {
+          .manifold-note { --frame: min(100svh, (var(--rail) - 2px) * 830 / 600); }
+          .mn-frame .mn-line { stroke-width: 2.6; }
+          .mn-frame .mn-traces { stroke-width: 5.5; }
+          .mn-frame .mn-rear { stroke-width: 4; }
+        }
+        @media screen and (prefers-reduced-motion: no-preference) {
+          .manifold-note.is-scrolling { padding-bottom: var(--inset); }
+          .manifold-note.is-scrolling::after { content: ""; display: block; height: clamp(1050px, 205svh, 2250px); }
+          .is-scrolling .mn-frame { position: sticky; top: var(--inset); }
+        }
+        @media print {
+          .manifold-note { break-inside: avoid; }
+          .mn-frame { height: auto; }
+        }
+      </style>
+      <defs>
+        <path id="mn-emit-front"/>
+        <path id="mn-observe-front"/>
+        <linearGradient id="mn-blue" x1=".15" y1="0" x2=".85" y2="1">
+          <stop stop-color="#7ec3ff" stop-opacity=".32"/>
+          <stop offset="1" stop-color="#448ddd" stop-opacity=".54"/>
+        </linearGradient>
+        <linearGradient id="mn-glass">
+          <stop stop-color="#4084c6" stop-opacity=".38"/>
+          <stop offset=".17" stop-color="#89c5f9" stop-opacity=".22"/>
+          <stop offset=".37" stop-color="#caeaff" stop-opacity=".12"/>
+          <stop offset=".78" stop-color="#6bacec" stop-opacity=".24"/>
+          <stop offset="1" stop-color="#376db1" stop-opacity=".44"/>
+        </linearGradient>
+        <radialGradient id="mn-fade">
+          <stop offset=".32" stop-color="white"/>
+          <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="mn-vignette"><circle r="430" fill="url(#mn-fade)"/></mask>
+        <pattern id="mn-grid" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(-27)">
+          <path d="M0 36V0H36" fill="none" stroke="#719ac2" stroke-width="2.4"/>
+        </pattern>
+        <pattern id="mn-hatch" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+          <path d="M0 13H26" stroke="#3676ba" stroke-width="1.3"/>
+        </pattern>
+      </defs>
+
+      <g id="mn-model" transform="translate(325 286)">
+        <g id="mn-plane" opacity="0" transform="scale(1 .28)" mask="url(#mn-vignette)">
+          <circle r="430" fill="url(#mn-grid)" opacity=".6"/>
+        </g>
+        <ellipse id="mn-shell" rx="220" ry="220" fill="url(#mn-blue)"/>
+        <ellipse id="mn-gap" rx="170" ry="170" fill="white"/>
+        <circle id="mn-hatching" r="150" fill="url(#mn-hatch)"/>
+        <ellipse id="mn-base" rx="150" ry="150" fill="none" stroke="#1d4c81" stroke-width="2.7"/>
+
+        <g class="mn-traces mn-rear">
+          <path id="mn-emit-back" class="mn-emit"/>
+          <path id="mn-observe-back" class="mn-observe"/>
+        </g>
+        <g id="mn-cylinder" opacity="0" stroke="#1d4c81" stroke-width="2.4" fill="none">
+          <path id="mn-wall" fill="url(#mn-glass)" stroke="none"/>
+          <path id="mn-sides"/>
+          <ellipse id="mn-top" rx="150" ry="42"/>
+        </g>
+        <g class="mn-traces">
+          <use href="#mn-emit-front" stroke="white" stroke-width="8" opacity=".85"/>
+          <use href="#mn-observe-front" stroke="white" stroke-width="8" opacity=".85"/>
+          <use href="#mn-emit-front" class="mn-emit"/>
+          <use href="#mn-observe-front" class="mn-observe"/>
+        </g>
+        <g id="mn-points" opacity="0" class="mn-point">
+          <circle id="mn-emit-start" class="mn-emit" r="7.5"/>
+          <circle id="mn-observe-start" class="mn-observe" r="7.5"/>
+          <circle id="mn-emit-end" class="mn-emit" r="6.5"/>
+          <circle id="mn-observe-end" class="mn-observe" r="6.5"/>
+        </g>
+        <g id="mn-axis" transform="translate(-267 0)" opacity="0">
+          <path id="mn-axis-line" class="mn-line"/>
+          <text id="mn-time" x="-26">𝑡</text>
+          <circle r="3.5" fill="currentColor"/>
+        </g>
+      </g>
+
+      <g id="mn-manifold">
+        <path class="mn-line" d="M600 187Q515 160 419 235M427 221L419 235 435 231"/>
+        <g transform="translate(610 175)">
+          <text>manifold 𝑀 in ℝ</text>
+          <text transform="translate(291 -16) scale(.68)">3</text>
+        </g>
+      </g>
+      <g id="mn-shell-label" color="#245b99">
+        <path class="mn-line" d="M605 367Q560 390 505 346M521 349L505 346 512 360"/>
+        <g transform="translate(617 379)"><text>shell 𝕊</text></g>
+      </g>
+      <g id="mn-cylinder-label" opacity="0">
+        <path class="mn-line"/>
+        <g>
+          <text>cylinder 𝑀</text>
+          <text transform="translate(188 10) scale(.68)">+</text>
+        </g>
+      </g>
+      <g id="mn-emit-label" class="mn-emit" opacity="0">
+        <path class="mn-line"/>
+        <g><text text-anchor="middle">Emitting curve</text></g>
+      </g>
+      <g id="mn-observe-label" class="mn-observe" opacity="0">
+        <path class="mn-line"/>
+        <g><text text-anchor="middle">Observing curve</text></g>
+      </g>
+    </svg>
+  </div>
+</figure>
+<script>
+(() => {
+  const note = document.querySelector(".manifold-note");
+  const frame = note.querySelector(".mn-frame");
+  const svg = frame.querySelector("svg");
+  const part = name => svg.querySelector("#mn-" + name);
+  const portrait = matchMedia("(max-width: 700px) and (orientation: portrait)");
+  const motion = matchMedia("screen and (prefers-reduced-motion: no-preference)");
+  const translate = (x, y) => `translate(${x} ${y})`;
+  const smooth = x => x <= 0 ? 0 : x >= 1 ? 1 : x*x*(3 - 2*x);
+
+  // End each curved leader with an open arrowhead tangent to the curve.
+  function arrow(x, y, cx, cy, tx, ty) {
+    const a = Math.atan2(ty - cy, tx - cx);
+    const wing = b => `${tx - 16*Math.cos(b)} ${ty - 16*Math.sin(b)}`;
+    return `M${x} ${y}Q${cx} ${cy} ${tx} ${ty}M${wing(a - .42)}L${tx} ${ty} ${wing(a + .42)}`;
+  }
+  function label(name, x, y, opacity, path, scale = 1) {
+    const group = part(name);
+    group.setAttribute("opacity", opacity);
+    group.querySelector("g").setAttribute("transform", translate(x, y) + ` scale(${scale})`);
+    group.querySelector("path").setAttribute("d", path);
+  }
+
+  // A point of the shell at angle theta lifts to (R cos(theta), R sin(theta), t).
+  // The projected height h already includes the foreshortening of the time axis.
+  const radius = 220, tilt = .28, height = 305, sweep = 448;
+  const rings = ["shell", "gap", "base"].map(part);
+  function point(angle, h) {
+    const theta = angle * Math.PI / 180;
+    return [radius * Math.cos(theta), radius * tilt * Math.sin(theta) - h];
+  }
+  function helix(name, start) {
+    const back = part(name + "-back"), front = part(name + "-front");
+    const end = part(name + "-end");
+    const origin = point(start, 0);
+    part(name + "-start").setAttribute("transform", translate(...origin));
+
+    // Split at the two silhouettes. Fixed samples keep the existing turns still
+    // while scrolling adds the next segment, including a fractional last step.
+    const samples = [];
+    for (let i = 0; i <= sweep; i += 2) {
+      const [x, y] = point(start - i, height * i / sweep);
+      samples.push(x.toFixed(2) + " " + y.toFixed(2));
+    }
+    function trace(h) {
+      const extent = sweep * h / height;
+      const tip = point(start - extent, h);
+      const paths = ["", ""];
+      for (let i = 0; i < extent; i += 2) {
+        const side = Math.sin((start - i - 1) * Math.PI / 180) > 0 ? 1 : 0;
+        if (i === 0 || (start - i) % 180 === 0) paths[side] += "M" + samples[i/2];
+        paths[side] += "L" + (i + 2 <= extent ? samples[i/2 + 1] : tip.join(" "));
+      }
+      back.setAttribute("d", paths[0]);
+      front.setAttribute("d", paths[1]);
+      end.setAttribute("transform", translate(...tip));
+    }
+    // The desktop arrows touch the front half of each curve at the same azimuth.
+    const level = height * (start - 18) / sweep;
+    return {name, trace, origin, level, anchor: point(18, level)};
+  }
+  const curves = [helix("emit", 338), helix("observe", 158)];
+
+  function draw(p) {
+    const narrow = portrait.matches;
+    const turn = smooth(p / .35);
+    const rise = smooth((p - .36) / .59);
+    const leave = smooth((p - .23) / .17);
+    const enter = smooth((p - .37) / .24);
+    const depth = Math.cos(Math.acos(tilt) * turn);
+    const h = height * rise;
+    const x = narrow ? 300 + 12*turn : 325 + 29*turn;
+    const y = narrow ? 404 + 35*turn + 93*rise : 286 + 31*turn + 113*rise;
+    part("model").setAttribute("transform", translate(x, y));
+    for (const ring of rings) ring.setAttribute("ry", Number(ring.getAttribute("rx")) * depth);
+    part("hatching").setAttribute("transform", `scale(1 ${depth})`);
+    part("hatching").setAttribute("opacity", 1 - smooth((p - .12) / .23));
+    part("plane").setAttribute("opacity", smooth((p - .18) / .18));
+
+    // Follow the near semicircle of the upper rim so the lid stays transparent.
+    part("cylinder").setAttribute("opacity", smooth(h / 16));
+    part("wall").setAttribute("d", `M-150 0V${-h}a150 42 0 0 0 300 0V0A150 42 0 0 1-150 0Z`);
+    part("sides").setAttribute("d", `M-150 ${-h}V0A150 42 0 0 0 150 0V${-h}`);
+    part("top").setAttribute("cy", -h);
+    part("axis").setAttribute("opacity", smooth((p - .33) / .13));
+    part("axis-line").setAttribute("d", `M0 0V${-h - 61}m-6 14 6-14 6 14`);
+    part("time").setAttribute("y", -h - 44);
+    part("points").setAttribute("opacity", smooth((p - .32) / .06));
+    for (const curve of curves) curve.trace(h);
+
+    if (narrow) {
+      const above = 105 - 108*leave;
+      const below = 727 + 110*leave;
+      const cap = 106 + 120*(1 - enter);
+      label("manifold", 129, above, (1 - leave)**2,
+        arrow(418, above + 22, 495, above + 117, x + 58, y - 78*depth), 1.1);
+      label("shell-label", 217, below, (1 - leave)**2,
+        arrow(356, below - 22, 461, below - 89, x + 127, y + 134*depth), 1.1);
+      label("cylinder-label", 173, cap, enter,
+        arrow(210, cap + 18, 158, cap + 70, x - 83, y - h - 2), 1.1);
+      for (const curve of curves) {
+        const right = curve.name === "emit";
+        const show = smooth((h - 25) / 95);
+        const baseline = 713 + 112*(1 - show);
+        const [dx, dy] = curve.origin;
+        label(curve.name + "-label", right ? 455 : 150, baseline, show,
+          arrow(right ? 491 : 105, baseline - 42, right ? 618 : 77, y + 106, x + dx + (right ? 13 : 0), y + dy + 13), .87);
+      }
+    } else {
+      const above = 175 - 178*leave;
+      const below = 379 - 260*leave;
+      const cap = 91 + 486*(1 - enter);
+      label("manifold", 610, above, (1 - leave)**2,
+        arrow(600, above + 12, 515, above - 15, x + 94, y - 51*depth));
+      label("shell-label", 617, below, (1 - leave)**2,
+        arrow(605, below - 12, 560, below + 11, x + 180, y + 60*depth));
+      label("cylinder-label", 645, cap, enter,
+        arrow(635, cap + 9, 560, cap - 40, x + 88, y - h + 4));
+      for (const curve of curves) {
+        const show = smooth((h - curve.level) / 55);
+        const [dx, dy] = curve.anchor;
+        const baseline = y + dy + (curve.name === "emit" ? -6 : 43) + 60*(1 - show);
+        label(curve.name + "-label", 775, baseline, show,
+          arrow(633, baseline - 7, 604, baseline - 14, x + dx + 10, y + dy), .87);
+      }
+    }
+  }
+
+  let pending = false;
+  function update() {
+    pending = false;
+    const bounds = note.getBoundingClientRect();
+    const inset = parseFloat(getComputedStyle(note).paddingBottom);
+    const travel = bounds.height - frame.offsetHeight - inset;
+    const p = motion.matches && travel > 0 ? (inset - bounds.top) / travel : 1;
+    draw(Math.max(0, Math.min(1, p)));
+  }
+  function schedule() {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(update);
+    }
+  }
+  function layout() {
+    svg.setAttribute("viewBox", portrait.matches ? "0 0 600 830" : "0 0 1000 580");
+    update();
+  }
+
+  note.classList.add("is-scrolling");
+  layout();
+  addEventListener("scroll", schedule, {passive: true});
+  addEventListener("resize", layout);
+  addEventListener("pageshow", layout);
+  motion.addEventListener("change", layout);
+  addEventListener("beforeprint", () => draw(1));
+  addEventListener("afterprint", layout);
+})();
+</script>
+</article></main>
+<footer><div class="foot"><a class="foot-name" href="../index.html">Peter Kulikov</a><a href="mailto:petr.kulikov@helsinki.fi">petr.kulikov@helsinki.fi</a><a href="#main">Back to top ↑</a></div></footer></body></html>
