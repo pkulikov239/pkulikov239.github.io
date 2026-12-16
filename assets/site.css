@@ -144,6 +144,7 @@ footer{border-top:1px solid var(--line)}
 .skills-languages ul{padding-left:1.15em}
 .skills-languages li::marker{color:var(--rule)}
 .skills-languages .latex-mark{width:auto;height:.94em;vertical-align:-.22em}
+.skills-languages .lean-mark{width:auto;height:1.32em;vertical-align:-.29em;margin-inline-start:-.36em}
 .skills-languages dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
 .skills-languages li+li,.skills-languages dl>div+div{margin-top:6px}
 .skills-languages dd{margin:0;color:var(--muted)}
