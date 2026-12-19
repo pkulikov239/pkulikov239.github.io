@@ -119,9 +119,14 @@ footer{border-top:1px solid var(--line)}
 .degree-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 16px}
 .degree-head h3{font-size:clamp(1.22rem,2vw,1.6rem);font-weight:540;line-height:1.2;letter-spacing:-.035em}
 .degree-dates,.degree-place{color:var(--muted)}
-.degree-dates{font-size:.86rem;font-variant-numeric:tabular-nums}
+.degree-dates{margin-inline-start:auto;text-align:end;font-size:.86rem;font-variant-numeric:tabular-nums}
 .degrees p{margin-top:.4em}
 .degrees p.degree-place{margin:.3em 0 .7em;font-size:.95rem}
+.degree-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:.45em;container-type:inline-size}
+@container (max-width:23rem){
+  .degree-meta .degree-location{display:block}
+  .degree-meta .degree-location>span{display:none}
+}
 .degrees a,.degrees summary{color:var(--accent)}
 :is(.profile-bio,.degrees) a:is(
   [href="https://www.mv.helsinki.fi/home/lassas/"],
